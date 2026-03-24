@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación Noche Mágica</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin:0;
+  background:black;
+  font-family:'Playfair Display', serif;
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+.fondo {
+  position:relative;
+  background: radial-gradient(circle at center, #8b0000, #1a0000 70%, black);
+  padding:40px 20px;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.star {
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  border-radius:50%;
+  opacity:0.8;
+  animation: twinkle linear infinite;
+}
+
+@keyframes twinkle {
+  0% {opacity:0.2; transform: translateY(0);}
+  50% {opacity:1; transform: translateY(-5px);}
+  100% {opacity:0.2; transform: translateY(0);}
+}
+
+.frase {
+  font-size:28px;
+  margin-bottom:20px;
+  text-shadow:0 0 20px white,0 0 40px silver;
+  animation:fadeIn 2s ease;
+}
+
+.seccion {
+  margin-top:25px;
+  padding:20px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  border:1px solid rgba(255,255,255,0.2);
+  box-shadow:0 0 20px rgba(255,255,255,0.3);
+  animation:fadeInUp 1.5s ease;
+  transition:0.5s;
+}
+
+.icono {
+  font-size:36px;
+  margin-bottom:10px;
+  display:block;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%,100%{transform: translateY(0);}
+  50%{transform: translateY(-8px);}
+}
+
+.boton {
+  display:inline-block;
+  margin-top:10px;
+  padding:14px 28px;
+  border-radius:40px;
+  background:linear-gradient(45deg,#ff1a1a,#b30000,#ff4d4d,#ff1a1a);
+  background-size:300% 300%;
+  color:white;
+  text-decoration:none;
+  box-shadow:0 0 20px rgba(255,0,0,0.8);
+  font-weight:bold;
+  font-size:18px;
+  animation: gradientMove 3s ease infinite, glow 2s ease-in-out infinite alternate;
+  transition:0.3s;
+}
+
+.boton:hover {
+  box-shadow:0 0 35px white, 0 0 50px #ff1a1a;
+  transform: scale(1.1);
+}
+
+@keyframes gradientMove {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+@keyframes glow {
+  0%{box-shadow:0 0 15px rgba(255,0,0,0.6);}
+  50%{box-shadow:0 0 25px rgba(255,255,255,0.8);}
+  100%{box-shadow:0 0 15px rgba(255,0,0,0.6);}
+}
+
+.tarjetas {
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.8s ease, opacity 0.8s ease;
+  opacity:0;
+}
+
+.tarjetas:target {
+  max-height:1000px;
+  opacity:1;
+}
+
+.sparkle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 10px white, 0 0 20px silver, 0 0 30px red;
+  animation: sparkleAnim 1s ease-out forwards;
+  z-index:9999;
+}
+
+@keyframes sparkleAnim {
+  0% {
+    transform: scale(1) translate(0,0);
+    opacity:1;
+  }
+  100% {
+    transform: scale(0.5) translate(var(--x), var(--y));
+    opacity:0;
+  }
+}
+
+@keyframes fadeIn {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+
+@keyframes fadeInUp {
+  from {opacity:0; transform:translateY(30px);}
+  to {opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="fondo">
+
+  <h1 style="font-size:42px; text-shadow:0 0 20px white,0 0 40px silver; animation:fadeIn 2s ease;">
+    ✨ Estás invitado a una noche especial ✨
+  </h1>
+
+  <p style="font-size:22px; margin-top:-10px; margin-bottom:20px; text-shadow:0 0 10px white; animation:fadeIn 3s ease;">
+    📅 4 de diciembre de 2026
+  </p>
+
+  <p class="frase">Te invito a una noche mágica 💖</p>
+
+  <div class="seccion">
+    <span class="icono">📍</span>
+    <h3>Ubicación</h3>
+    <p>La Quinta</p>
+    <p>Celso Barrios 3490, Córdoba</p>
+    <a class="boton" href="https://www.google.com/maps?q=Celso+Barrios+3490+Córdoba" target="_blank">Ver en Maps</a>
+  </div>
+
+  <div class="seccion">
+    <span class="icono">📲</span>
+    <h3>Confirmar asistencia</h3>
+    <a class="boton" href="https://wa.me/+543515736872?text=Hola! Confirmo asistencia 💖" target="_blank">Confirmar</a>
+  </div>
+
+  <div class="seccion">
+    <span class="icono">🎁</span>
+    <h3>Tarjetas</h3>
+    <a href="#info" class="boton">Ver información</a>
+    <div id="info" class="tarjetas">
+      <p>🎉 Valor de la tarjeta:</p>
+      <p>💲110.000 mayores de 10 años</p>
+      <p>💲55.000 niños de 3 a 10 años</p>
+      <p>👶 Menores de 3 años no abonan</p>
+      <p>Los precios tendrán un reajuste del 5% mensual</p>
+      <br>
+      <p>📌 Incluye cena y acceso al evento</p>
+      <p>💌 Confirmar asistencia previamente</p>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <span class="icono">📸</span>
+    <h3>Instagram</h3>
+    <a class="boton" href="https://instagram.com/jose.linoviedo12" target="_blank">Ir</a>
+  </div>
+
+  <div class="seccion">
+    <span class="icono">🎶</span>
+    <h3>Playlist</h3>
+
+    <p style="font-size:20px; margin-bottom:10px; text-shadow:0 0 10px white;">
+      ¿Qué canción no puede faltar en mi gran noche? 💖
+    </p>
+
+    <a class="boton" 
+    href="https://docs.google.com/forms/d/e/1FAIpQLSfPq2dNjSiYyCsh2VOHu4k8OfadnkCpvrlGj2zEnsGO-Slvsg/viewform?usp=preview" 
+    target="_blank">
+    ✨ Agregar canción ✨
+    </a>
+  </div>
+
+  <div class="seccion">
+    <span class="icono">👗</span>
+    <h3>Dress Code</h3>
+    <p>Elegante Sport</p>
+    <p>Color rojo exclusivo para la quinceañera ❤️</p>
+  </div>
+
+</div>
+
+<script>
+// ESTRELLAS
+for(let i=0;i<100;i++){
+  const star = document.createElement('div');
+  star.className = 'star';
+  star.style.top = Math.random()*100 + '%';
+  star.style.left = Math.random()*100 + '%';
+  star.style.width = star.style.height = (Math.random()*2+1)+'px';
+  star.style.animationDuration = (Math.random()*3+2)+'s';
+  document.querySelector('.fondo').appendChild(star);
+}
+
+// DESTELLOS AL TOCAR
+document.addEventListener("click", function(e){
+  for(let i=0;i<12;i++){
+    const sparkle = document.createElement("div");
+    sparkle.className = "sparkle";
+
+    const x = (Math.random() - 0.5) * 200 + "px";
+    const y = (Math.random() - 0.5) * 200 + "px";
+
+    sparkle.style.left = e.clientX + "px";
+    sparkle.style.top = e.clientY + "px";
+    sparkle.style.setProperty('--x', x);
+    sparkle.style.setProperty('--y', y);
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => {
+      sparkle.remove();
+    }, 1000);
+  }
+});
+</script>
+
+</body>
+  </html>
